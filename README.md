@@ -41,8 +41,6 @@ The project has been kept lightweight and clean, consisting of only **5 core fil
 4. Click **Load unpacked** in the top left.
 5. Select the extension directory containing the 5 files.
 
----
-
 ## 📖 How to Use
 
 1. Go to any Google Drive video file page (e.g., `https://drive.google.com/file/d/.../view`).
@@ -50,9 +48,39 @@ The project has been kept lightweight and clean, consisting of only **5 core fil
 3. Click the **Detected Streams** button located at the top right header (next to your profile avatar).
 4. Inside the **Streams Available** card, click the download icon next to the Video and Audio tracks.
 5. Once both files are downloaded, click **Copy Local Merge Command**.
-6. Open your terminal in your downloads folder, paste, and run the command:
-   ```bash
-   ffmpeg -i "Video_1080p.mp4" -i "Audio_128kbps_AAC.m4a" -c copy "Video_merged.mp4"
-   ```
-   *(Ensure you have `ffmpeg` installed on your machine: `sudo apt install ffmpeg` on Linux).*
-# dvd_extension
+6. Open your terminal in your downloads folder, paste, and run the command.
+
+---
+
+## 🛠️ Video & Audio Merging (Remuxing)
+
+### Why are they separate?
+Google Drive uses adaptive streaming (similar to YouTube) for resolutions higher than 360p/720p. To save bandwidth and adapt to your network speed, it delivers the high-quality **Video track** and **Audio track** as two independent data streams. 
+* Downloading the video directly gives you a silent high-res file.
+* Downloading the audio gives you a standalone audio track.
+
+### How to merge them?
+We merge them using **FFmpeg**, a powerful, free open-source media library. 
+Because the merging script uses `-c copy` (codec copy), **no re-encoding takes place**. The process is instantaneous (takes under 2 seconds) and guarantees **zero quality loss**.
+
+### How to install FFmpeg?
+
+Select the command for your operating system:
+
+* **Linux (Ubuntu/Debian):**
+  ```bash
+  sudo apt update && sudo apt install -y ffmpeg
+  ```
+
+* **macOS (via Homebrew):**
+  ```bash
+  brew install ffmpeg
+  ```
+
+* **Windows:**
+  Run in PowerShell (Admin):
+  ```powershell
+  winget install FFmpeg
+  ```
+  *(Or via Chocolatey: `choco install ffmpeg`)*
+
