@@ -211,7 +211,6 @@
   let preparedAudioDownloadBtn = null;
   let downloadBothBtn = null;
   let ffmpegLocalBtn = null;
-  let aria2Btn = null;
 
   /** Pretty print byte count. */
   function formatSize(bytes) {
@@ -1068,23 +1067,24 @@
     ffmpegLocalRow.appendChild(ffmpegLocalBtn);
     downloadCard.appendChild(ffmpegLocalRow);
 
-    // Axel speed download details
-    const axelRow = el('div', { class: 'dfb-download-row' });
-    const axelLabel = el('div', { class: 'dfb-download-label' });
-    axelLabel.textContent = 'Axel Speed Downloader';
-    const axelDesc = el('div', { class: 'dfb-download-desc' });
-    axelDesc.textContent = 'For ultra-fast multi-threaded downloads, download ';
-    const axelLink = el('a', {
-      href: 'https://github.com/axel-download-accelerator/axel/releases',
+    // Chrono Download Manager details
+    const chronoRow = el('div', { class: 'dfb-download-row', style: 'margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 8px;' });
+    const chronoLabel = el('div', { class: 'dfb-download-label' });
+    chronoLabel.textContent = 'High-Speed Segmented Downloads';
+    const chronoDesc = el('div', { class: 'dfb-download-desc' });
+    chronoDesc.textContent = 'For ultra-fast multi-threaded downloads without authorization/403 errors, we recommend installing ';
+    const chronoLink = el('a', {
+      href: 'https://chromewebstore.google.com/detail/chrono-download-manager/mciiogijmgnkpcbfedhgimpoofbplcee',
       target: '_blank',
       style: 'color: #818cf8; text-decoration: underline;'
     });
-    axelLink.textContent = 'Axel';
-    axelDesc.appendChild(axelLink);
-    axelDesc.appendChild(document.createTextNode(' and run: axel -n 16 "STREAM_URL"'));
-    axelRow.appendChild(axelLabel);
-    axelRow.appendChild(axelDesc);
-    downloadCard.appendChild(axelRow);
+    chronoLink.textContent = 'Chrono Download Manager';
+    chronoDesc.appendChild(chronoLink);
+    chronoDesc.appendChild(document.createTextNode(' from the Chrome Web Store. It inherits your browser login cookies automatically.'));
+    chronoRow.appendChild(chronoLabel);
+    chronoRow.appendChild(chronoDesc);
+    downloadCard.appendChild(chronoRow);
+
 
 
     p.appendChild(header);

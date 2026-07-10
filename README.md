@@ -60,41 +60,17 @@ Once you have the extension folder on your computer:
 
 ---
 
-## ⚡ Option: Ultra-Fast Segmented Downloads with Axel
+## ⚡ Option: Ultra-Fast Segmented Downloads with Chrono Download Manager
 
-If you have a slow download speed in your browser, you can use **Axel** (a lightweight command-line download accelerator). It splits the stream download into multiple parallel segments to maximize your internet bandwidth.
+If you have a slow download speed in your browser, we recommend using a multi-threaded browser extension like **Chrono Download Manager**. 
 
-### Direct Download Link
-👉 [Download Axel Precompiled Binaries directly from GitHub Releases](https://github.com/axel-download-accelerator/axel/releases)
+Unlike command-line tools (such as `aria2c` or `axel`) which get blocked with a `403 Forbidden` error because they lack your active browser cookies, browser extensions run inside Chrome and automatically inherit your Google login credentials.
 
-### How to install Axel via Package Managers?
-
-* **Linux (Ubuntu/Debian):**
-  ```bash
-  sudo apt install -y axel
-  ```
-
-* **macOS (via Homebrew):**
-  ```bash
-  brew install axel
-  ```
-
-* **Windows:**
-  * **Via Scoop:**
-    ```powershell
-    scoop install axel
-    ```
-  * **Via Chocolatey (PowerShell Admin):**
-    ```powershell
-    choco install -y axel
-    ```
-
-### How to use Axel?
-Copy the stream URL from the DSD panel and run:
-```bash
-axel -n 16 "PASTE_STREAM_URL"
-```
-*(This downloads the track using 16 simultaneous connections/threads).*
+### How to use Chrono Download Manager:
+1. Open the Chrome Web Store and search for **"Chrono Download Manager"** (or [install it directly here](https://chromewebstore.google.com/detail/chrono-download-manager/mciiogijmgnkpcbfedhgimpoofbplcee)).
+2. Once installed, it will replace Chrome's default download manager.
+3. In the DSD sidebar panel, click the download icon next to the Video or Audio streams.
+4. Chrono will capture the download request, split it into multiple parallel segments automatically, and download the files at maximum speed using your browser's active session authentication.
 
 ---
 
