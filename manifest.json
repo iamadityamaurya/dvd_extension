@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "DSD — Drive Stream Downloader",
+  "version": "1.3.0",
+  "description": "Injects a custom action button on Google Drive file view pages and logs network traffic safely.",
+  "permissions": [
+    "webRequest",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://drive.google.com/file/*"],
+      "js": ["injector.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://drive.google.com/file/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["https://drive.google.com/*"]
+    }
+  ]
+}
