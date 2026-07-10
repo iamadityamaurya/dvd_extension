@@ -1032,7 +1032,7 @@
     const ffmpegLocalLabel = el('div', { class: 'dfb-download-label' });
     ffmpegLocalLabel.textContent = 'FFmpeg Command (Local Files Merge)';
     const ffmpegLocalDesc = el('div', { class: 'dfb-download-desc' });
-    ffmpegLocalDesc.textContent = 'Merges downloaded "video.mp4" and "audio.m4a" files in your local directory.';
+    ffmpegLocalDesc.textContent = 'Merges downloaded files in your local directory.';
     ffmpegLocalBtn = el('button', {
       class: 'dfb-btn-secondary',
       type: 'button',
@@ -1040,7 +1040,25 @@
     ffmpegLocalBtn.setAttribute('disabled', 'true');
     ffmpegLocalBtn.textContent = 'Copy Local Merge Command';
     ffmpegLocalBtn.addEventListener('click', () => {
-      const cmd = `ffmpeg -i video.mp4 -i audio.m4a -c copy output.mp4`;
+      const videoFilename = latestPreparedVideoUrl ? getSuggestedFilename('video', latestPreparedVideoUrl) : 'video.mp4';
+      const audioFilename = latestPreparedAudioUrl ? getSuggestedFilename('audio', latestPreparedAudioUrl) : 'audio.m4a';
+      let outName = 'output.mp4';
+      try {
+        let title = document.title || 'video';
+        if (title.endsWith(' - Google Drive')) {
+          title = title.slice(0, -15);
+        }
+        const extensions = ['.mp4', '.mkv', '.avi', '.mov', '.mp3', '.m4a', '.webm', '.flv'];
+        for (const ext of extensions) {
+          if (title.toLowerCase().endsWith(ext)) {
+            title = title.slice(0, -ext.length);
+            break;
+          }
+        }
+        outName = (title.replace(/[\\/:*?"<>|]/g, '_').trim() || 'video') + '_merged.mp4';
+      } catch (e) {}
+
+      const cmd = `ffmpeg -i "${videoFilename}" -i "${audioFilename}" -c copy "${outName}"`;
       navigator.clipboard.writeText(cmd);
       ffmpegLocalBtn.textContent = 'Copied Command!';
       setTimeout(() => { ffmpegLocalBtn.textContent = 'Copy Local Merge Command'; }, 2000);
@@ -1049,6 +1067,24 @@
     ffmpegLocalRow.appendChild(ffmpegLocalDesc);
     ffmpegLocalRow.appendChild(ffmpegLocalBtn);
     downloadCard.appendChild(ffmpegLocalRow);
+
+    // Axel speed download details
+    const axelRow = el('div', { class: 'dfb-download-row' });
+    const axelLabel = el('div', { class: 'dfb-download-label' });
+    axelLabel.textContent = 'Axel Speed Downloader';
+    const axelDesc = el('div', { class: 'dfb-download-desc' });
+    axelDesc.textContent = 'For ultra-fast multi-threaded downloads, download ';
+    const axelLink = el('a', {
+      href: 'https://github.com/axel-download-accelerator/axel/releases',
+      target: '_blank',
+      style: 'color: #818cf8; text-decoration: underline;'
+    });
+    axelLink.textContent = 'Axel';
+    axelDesc.appendChild(axelLink);
+    axelDesc.appendChild(document.createTextNode(' and run: axel -n 16 "STREAM_URL"'));
+    axelRow.appendChild(axelLabel);
+    axelRow.appendChild(axelDesc);
+    downloadCard.appendChild(axelRow);
 
 
     p.appendChild(header);

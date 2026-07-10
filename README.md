@@ -60,6 +60,44 @@ Once you have the extension folder on your computer:
 
 ---
 
+## ⚡ Option: Ultra-Fast Segmented Downloads with Axel
+
+If you have a slow download speed in your browser, you can use **Axel** (a lightweight command-line download accelerator). It splits the stream download into multiple parallel segments to maximize your internet bandwidth.
+
+### Direct Download Link
+👉 [Download Axel Precompiled Binaries directly from GitHub Releases](https://github.com/axel-download-accelerator/axel/releases)
+
+### How to install Axel via Package Managers?
+
+* **Linux (Ubuntu/Debian):**
+  ```bash
+  sudo apt install -y axel
+  ```
+
+* **macOS (via Homebrew):**
+  ```bash
+  brew install axel
+  ```
+
+* **Windows:**
+  * **Via Scoop:**
+    ```powershell
+    scoop install axel
+    ```
+  * **Via Chocolatey (PowerShell Admin):**
+    ```powershell
+    choco install -y axel
+    ```
+
+### How to use Axel?
+Copy the stream URL from the DSD panel and run:
+```bash
+axel -n 16 "PASTE_STREAM_URL"
+```
+*(This downloads the track using 16 simultaneous connections/threads).*
+
+---
+
 ## 🛠️ Video & Audio Merging (Remuxing)
 
 ### Why are they separate?
@@ -90,5 +128,5 @@ Select the command for your operating system:
   ```powershell
   winget install FFmpeg
   ```
-  *(Or via Chocolatey: `choco install ffmpeg`)*
+  *(Or via Chocolatey: `choco install -y ffmpeg`)*
 
