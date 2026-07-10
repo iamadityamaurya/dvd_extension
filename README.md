@@ -35,11 +35,19 @@ The project has been kept lightweight and clean, consisting of only **5 core fil
 
 ## 🚀 Installation
 
-1. Clone or download this extension folder onto your computer.
-2. Open Google Chrome and navigate to `chrome://extensions/`.
-3. Enable **Developer mode** by clicking the toggle switch in the top right corner.
-4. Click **Load unpacked** in the top left.
-5. Select the extension directory containing the 5 files.
+You can download the source code by cloning the git repository:
+```bash
+git clone https://github.com/iamadityamaurya/dvd_extension.git
+```
+
+Or you can download the files directly from the Google Drive backup:
+👉 [DSD Code Folder - Google Drive](https://drive.google.com/drive/folders/148lG33yWUZCMRjr4oQzp1ACMO6MAe8Zi?usp=sharing)
+
+Once you have the extension folder on your computer:
+1. Open Google Chrome and navigate to `chrome://extensions/`.
+2. Enable **Developer mode** by clicking the toggle switch in the top right corner.
+3. Click **Load unpacked** in the top left.
+4. Select the extension directory.
 
 ## 📖 How to Use
 
