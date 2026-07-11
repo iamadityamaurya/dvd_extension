@@ -4,6 +4,8 @@
 
 By analyzing the network packets of Google's player, it extracts the separate high-resolution video tracks and high-fidelity audio tracks, lets you download them natively in the browser, and generates custom local scripts to merge them instantly.
 
+![DSD — Drive Stream Downloader Preview](image.png)
+
 ---
 
 ## 🌟 Key Features
